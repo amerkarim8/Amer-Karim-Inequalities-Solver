@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-inequalities-solver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Linear, compound and absolute value inequality solver with interval notation, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
