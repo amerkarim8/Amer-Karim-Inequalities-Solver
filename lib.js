@@ -23,21 +23,21 @@
     return out;
   }
   function intervalText(i) {
-    if (i.lo === -INF && i.hi === INF) return 'all real numbers';
+    if (i.lo === -INF && i.hi === INF) return 'كل الأعداد الحقيقية';
     if (i.lo === i.hi) return 'x = ' + rnd(i.lo);
     var l = i.lo === -INF ? '(−∞' : (i.loIn ? '[' : '(') + rnd(i.lo);
     var h = i.hi === INF ? '∞)' : rnd(i.hi) + (i.hiIn ? ']' : ')');
     return l + ', ' + h;
   }
   function setText(set) {
-    if (!set.length) return 'no solution';
-    if (set.length === 1 && set[0].lo === -INF && set[0].hi === INF) return 'all real numbers';
+    if (!set.length) return 'لا حل';
+    if (set.length === 1 && set[0].lo === -INF && set[0].hi === INF) return 'كل الأعداد الحقيقية';
     return set.map(intervalText).join(' ∪ ');
   }
   // inequality text like  -2 < x ≤ 5  or  x < 2 or x > 7
   function inequalityText(set) {
-    if (!set.length) return 'no solution';
-    if (set.length === 1 && set[0].lo === -INF && set[0].hi === INF) return 'all real x';
+    if (!set.length) return 'لا حل';
+    if (set.length === 1 && set[0].lo === -INF && set[0].hi === INF) return 'كل الأعداد الحقيقية';
     return set.map(function (i) {
       if (i.lo === i.hi) return 'x = ' + rnd(i.lo);
       if (i.lo === -INF) return 'x ' + (i.hiIn ? '≤ ' : '< ') + rnd(i.hi);
@@ -48,29 +48,29 @@
   function ops(op) { return { '<': [true, false], '<=': [true, true], '>': [false, false], '>=': [false, true] }[op]; }
   // a x + b  op  c
   function linear(a, b, op, c) {
-    if (![a, b, c].every(fin)) return bad('a, b and c must be numbers.');
-    var o = ops(op); if (!o) return bad('Unknown sign.');
+    if (![a, b, c].every(fin)) return bad('a و b و c يجب أن تكون أرقامًا.');
+    var o = ops(op); if (!o) return bad('إشارة غير معروفة.');
     var less = o[0], incl = o[1];
     if (a === 0) {
       var holds = less ? (incl ? b <= c : b < c) : (incl ? b >= c : b > c);
-      return holds ? { ok: true, set: [iv(-INF, INF)], note: 'a = 0, so the statement is about the constants only and it is true.' } : { ok: true, set: [], note: 'a = 0, so the statement is about the constants only and it is false.' };
+      return holds ? { ok: true, set: [iv(-INF, INF)], note: 'a = 0، فالعبارة عن الثوابت وحدها وهي صحيحة.' } : { ok: true, set: [], note: 'a = 0، فالعبارة عن الثوابت وحدها وهي غير صحيحة.' };
     }
     var r = (c - b) / a, flip = a < 0, lessX = flip ? !less : less;
     var i = lessX ? iv(-INF, r, false, incl) : iv(r, INF, incl, false);
-    return { ok: true, set: [i], note: flip ? 'Dividing by a negative number flips the sign.' : '' };
+    return { ok: true, set: [i], note: flip ? 'القسمة على عدد سالب تقلب الإشارة.' : '' };
   }
   // lo  (<|<=)  a x + b  (<|<=)  hi
   function compound(lo, loIncl, a, b, hi, hiIncl) {
-    if (![lo, a, b, hi].every(fin)) return bad('All values must be numbers.');
+    if (![lo, a, b, hi].every(fin)) return bad('كل القيم يجب أن تكون أرقامًا.');
     if (a === 0) { var okc = (loIncl ? lo <= b : lo < b) && (hiIncl ? b <= hi : b < hi); return { ok: true, set: okc ? [iv(-INF, INF)] : [], note: 'a = 0.' }; }
     var x1 = (lo - b) / a, x2 = (hi - b) / a, i;
     if (a > 0) i = iv(x1, x2, loIncl, hiIncl); else i = iv(x2, x1, hiIncl, loIncl);
-    return { ok: true, set: normalize([i]), note: a < 0 ? 'Dividing by a negative number flips both signs.' : '' };
+    return { ok: true, set: normalize([i]), note: a < 0 ? 'القسمة على عدد سالب تقلب الإشارتين معًا.' : '' };
   }
   // |a x + b|  op  c
   function absolute(a, b, op, c) {
-    if (![a, b, c].every(fin)) return bad('a, b and c must be numbers.');
-    var o = ops(op); if (!o) return bad('Unknown sign.');
+    if (![a, b, c].every(fin)) return bad('a و b و c يجب أن تكون أرقامًا.');
+    var o = ops(op); if (!o) return bad('إشارة غير معروفة.');
     var less = o[0], incl = o[1], uSet;
     if (less) {
       if (c < 0 || (c === 0 && !incl)) uSet = [];

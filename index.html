@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Inequalities and Absolute Value Solver</title>
+<title>عامر كريم — حل المتباينات والقيمة المطلقة | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
@@ -30,51 +30,51 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
 </head>
 <body>
 <header>
-  <h1>Inequalities and Absolute Value Solver</h1>
-  <p>Solve linear inequalities, double inequalities and absolute-value inequalities, with the answer as an inequality and in interval notation. Built for Thanawiya algebra by Amer Karim.</p>
+  <h1>حل المتباينات والقيمة المطلقة</h1>
+  <p>حل المتباينات الخطية والمزدوجة ومتباينات القيمة المطلقة، مع الجواب في صورة متباينة وفي صورة فترة. إعداد المهندس عامر كريم لجبر الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Linear inequality</h2>
-    <p class="hint">ax + b compared with c. A negative a flips the sign, and the page tells you when that happens.</p>
+    <h2>١. متباينة خطية</h2>
+    <p class="hint"><span class="ltr">ax + b</span> مقارنة بـ <span class="ltr">c</span>. القيمة السالبة لـ <span class="ltr">a</span> تقلب الإشارة، والصفحة تخبرك عندما يحدث ذلك.</p>
     <div class="row">
       <label>a<input id="la" type="number" value="-2" step="any"></label>
       <label>b<input id="lb" type="number" value="1" step="any"></label>
-      <label>Sign<select id="lop"><option value="<"><</option><option value="<=">≤</option><option value=">">></option><option value=">=">≥</option></select></label>
+      <label>الإشارة<select id="lop"><option value="<"><</option><option value="<=">≤</option><option value=">">></option><option value=">=">≥</option></select></label>
       <label>c<input id="lc" type="number" value="7" step="any"></label>
-      <button id="btnLin">Solve</button>
+      <button id="btnLin">حل</button>
     </div>
     <div class="out" id="outLin"></div>
   </section>
   <section class="card">
-    <h2>2. Double inequality</h2>
-    <p class="hint">lower (<) ax + b (<) upper.</p>
+    <h2>٢. متباينة مزدوجة</h2>
+    <p class="hint">الحد الأدنى <span class="ltr">(</span> أصغر من <span class="ltr">ax + b</span> أصغر من الحد الأعلى.</p>
     <div class="row">
-      <label>Lower<input id="clo" type="number" value="-3" step="any"></label>
-      <label>Lower sign<select id="cli"><option value="0"><</option><option value="1">≤</option></select></label>
+      <label>الحد الأدنى<input id="clo" type="number" value="-3" step="any"></label>
+      <label>إشارة الحد الأدنى<select id="cli"><option value="0"><</option><option value="1">≤</option></select></label>
       <label>a<input id="ca" type="number" value="2" step="any"></label>
       <label>b<input id="cb" type="number" value="1" step="any"></label>
-      <label>Upper sign<select id="chi2"><option value="0"><</option><option value="1">≤</option></select></label>
-      <label>Upper<input id="chi" type="number" value="7" step="any"></label>
-      <button id="btnCmp">Solve</button>
+      <label>إشارة الحد الأعلى<select id="chi2"><option value="0"><</option><option value="1">≤</option></select></label>
+      <label>الحد الأعلى<input id="chi" type="number" value="7" step="any"></label>
+      <button id="btnCmp">حل</button>
     </div>
     <div class="out" id="outCmp"></div>
   </section>
   <section class="card">
-    <h2>3. Absolute value</h2>
-    <p class="hint">|ax + b| compared with c. Optionally test a value of x.</p>
+    <h2>٣. القيمة المطلقة</h2>
+    <p class="hint"><span class="ltr">|ax + b|</span> مقارنة بـ <span class="ltr">c</span>. ويمكنك اختبار قيمة لـ <span class="ltr">x</span>.</p>
     <div class="row">
       <label>a<input id="aa" type="number" value="1" step="any"></label>
       <label>b<input id="ab" type="number" value="-2" step="any"></label>
-      <label>Sign<select id="aop"><option value="<"><</option><option value="<=">≤</option><option value=">">></option><option value=">=">≥</option></select></label>
+      <label>الإشارة<select id="aop"><option value="<"><</option><option value="<=">≤</option><option value=">">></option><option value=">=">≥</option></select></label>
       <label>c<input id="ac" type="number" value="3" step="any"></label>
-      <label>Test x (optional)<input id="ax" type="number" value="6" step="any"></label>
-      <button id="btnAbs">Solve</button>
+      <label>اختبار <span class="ltr">x</span> (اختياري)<input id="ax" type="number" value="6" step="any"></label>
+      <button id="btnAbs">حل</button>
     </div>
     <div class="out" id="outAbs"></div>
   </section>
 </main>
-<footer>Amer Karim · inequality tool · answers shown as inequalities and intervals.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · أداة المتباينات · الأجوبة في صورة متباينات وفترات.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -100,8 +100,8 @@ $('btnLin').onclick = function(){
   var a = num('la'), b = num('lb'), c = num('lc'), op = opsel('lop');
   var r = IneqLib.linear(a, b, op, c);
   if (!r.ok) { fail($('outLin'), r.reason); return; }
-  var rows = [['Inequality', expr(a, b) + ' ' + SIGN[op] + ' ' + fmt(c)], ['Solution', IneqLib.inequalityText(r.set)], ['Interval notation', IneqLib.setText(r.set)]];
-  if (r.note) rows.push(['Note', r.note]);
+  var rows = [['المتباينة', expr(a, b) + ' ' + SIGN[op] + ' ' + fmt(c)], ['الحل', IneqLib.inequalityText(r.set)], ['الفترة', IneqLib.setText(r.set)]];
+  if (r.note) rows.push(['ملاحظة', r.note]);
   table($('outLin'), rows);
 };
 $('btnCmp').onclick = function(){
@@ -109,17 +109,17 @@ $('btnCmp').onclick = function(){
   var li = $('cli').value === '1', hiI = $('chi2').value === '1';
   var r = IneqLib.compound(lo, li, a, b, hi, hiI);
   if (!r.ok) { fail($('outCmp'), r.reason); return; }
-  var rows = [['Inequality', fmt(lo) + (li ? ' ≤ ' : ' < ') + expr(a, b) + (hiI ? ' ≤ ' : ' < ') + fmt(hi)], ['Solution', IneqLib.inequalityText(r.set)], ['Interval notation', IneqLib.setText(r.set)]];
-  if (r.note) rows.push(['Note', r.note]);
+  var rows = [['المتباينة', fmt(lo) + (li ? ' ≤ ' : ' < ') + expr(a, b) + (hiI ? ' ≤ ' : ' < ') + fmt(hi)], ['الحل', IneqLib.inequalityText(r.set)], ['الفترة', IneqLib.setText(r.set)]];
+  if (r.note) rows.push(['ملاحظة', r.note]);
   table($('outCmp'), rows);
 };
 $('btnAbs').onclick = function(){
   var a = num('aa'), b = num('ab'), c = num('ac'), op = opsel('aop');
   var r = IneqLib.absolute(a, b, op, c);
   if (!r.ok) { fail($('outAbs'), r.reason); return; }
-  var rows = [['Inequality', '|' + expr(a, b) + '| ' + SIGN[op] + ' ' + fmt(c)], ['Solution', IneqLib.inequalityText(r.set)], ['Interval notation', IneqLib.setText(r.set)]];
+  var rows = [['المتباينة', '|' + expr(a, b) + '| ' + SIGN[op] + ' ' + fmt(c)], ['الحل', IneqLib.inequalityText(r.set)], ['الفترة', IneqLib.setText(r.set)]];
   var xs = num('ax');
-  if (isFinite(xs)) rows.push(['Is x = ' + fmt(xs) + ' a solution?', IneqLib.contains(r.set, xs) ? 'yes' : 'no']);
+  if (isFinite(xs)) rows.push(['هل <span class="ltr">x = ' + fmt(xs) + '</span> حل؟', IneqLib.contains(r.set, xs) ? 'نعم' : 'لا']);
   table($('outAbs'), rows);
 };
 

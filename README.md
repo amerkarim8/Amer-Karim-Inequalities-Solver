@@ -1,5 +1,8 @@
 # Amer Karim — Inequalities and Absolute Value Solver
 
+The page is Arabic throughout: heading, labels, hints, the solution and interval rows, the notes and every
+refusal message. The algebra and the interval brackets stay Latin, inside left-to-right spans.
+
 A small, dependency-free tool that solves the inequality types in the Egyptian
 secondary-school (Thanawiya Amma) algebra syllabus and shows each answer twice:
 as an inequality and in interval notation.

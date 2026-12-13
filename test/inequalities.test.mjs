@@ -17,7 +17,7 @@ test("a simple linear inequality", () => {
 test("dividing by a negative number flips the sign", () => {
   const r = I.linear(-2, 4, "<", 0);
   assert.equal(I.inequalityText(r.set), "x > 2");
-  assert.match(r.note, /flips/);
+  assert.match(r.note, /تقلب/);
   assert.equal(I.contains(r.set, 3), true);
   assert.equal(I.contains(r.set, 1), false);
 });
@@ -31,9 +31,9 @@ test("inclusive and exclusive ends", () => {
 });
 
 test("a = 0 makes the statement about the constants", () => {
-  assert.equal(I.setText(I.linear(0, 5, "<", 3).set), "no solution");
-  assert.equal(I.setText(I.linear(0, 5, ">", 3).set), "all real numbers");
-  assert.equal(I.setText(I.linear(0, 3, "<=", 3).set), "all real numbers");
+  assert.equal(I.setText(I.linear(0, 5, "<", 3).set), "لا حل");
+  assert.equal(I.setText(I.linear(0, 5, ">", 3).set), "كل الأعداد الحقيقية");
+  assert.equal(I.setText(I.linear(0, 3, "<=", 3).set), "كل الأعداد الحقيقية");
   assert.match(I.linear(0, 5, "<", 3).note, /a = 0/);
 });
 
@@ -48,7 +48,7 @@ test("compound inequalities", () => {
   assert.equal(I.inequalityText(r.set), "0.5 ≤ x ≤ 2.5");
   const neg = I.compound(1, true, -2, 0, 5, true);
   assert.equal(I.setText(neg.set), "[−2.5, −0.5]");
-  assert.match(neg.note, /flips/);
+  assert.match(neg.note, /تقلب/);
   const open = I.compound(1, false, 1, 0, 5, false);
   assert.equal(I.setText(open.set), "(1, 5)");
 });
@@ -59,8 +59,8 @@ test("absolute value: less than", () => {
   assert.equal(I.contains(r.set, 2), true);
   assert.equal(I.contains(r.set, 3), false);
   assert.equal(I.setText(I.absolute(1, 0, "<=", 3).set), "[−3, 3]");
-  assert.equal(I.setText(I.absolute(1, 0, "<", -1).set), "no solution");
-  assert.equal(I.setText(I.absolute(1, 0, "<", 0).set), "no solution");
+  assert.equal(I.setText(I.absolute(1, 0, "<", -1).set), "لا حل");
+  assert.equal(I.setText(I.absolute(1, 0, "<", 0).set), "لا حل");
   assert.equal(I.setText(I.absolute(1, 0, "<=", 0).set), "x = 0");
 });
 
@@ -70,7 +70,7 @@ test("absolute value: greater than", () => {
   assert.equal(I.contains(r.set, 4), true);
   assert.equal(I.contains(r.set, 0), false);
   assert.equal(I.setText(I.absolute(1, 0, ">=", 3).set), "(−∞, −3] ∪ [3, ∞)");
-  assert.equal(I.setText(I.absolute(1, 0, ">", -1).set), "all real numbers");
+  assert.equal(I.setText(I.absolute(1, 0, ">", -1).set), "كل الأعداد الحقيقية");
   assert.equal(I.inequalityText(I.absolute(1, 0, ">", 3).set), "x < −3   or   x > 3");
 });
 
@@ -84,9 +84,9 @@ test("absolute value with a shift and a negative coefficient", () => {
 });
 
 test("absolute value with a = 0", () => {
-  assert.equal(I.setText(I.absolute(0, 5, "<", 3).set), "no solution", "|5| < 3 is false");
-  assert.equal(I.setText(I.absolute(0, -5, ">", 3).set), "all real numbers", "|-5| > 3 is true");
-  assert.equal(I.setText(I.absolute(0, 3, ">", 3).set), "no solution", "3 > 3 is false");
+  assert.equal(I.setText(I.absolute(0, 5, "<", 3).set), "لا حل", "|5| < 3 is false");
+  assert.equal(I.setText(I.absolute(0, -5, ">", 3).set), "كل الأعداد الحقيقية", "|-5| > 3 is true");
+  assert.equal(I.setText(I.absolute(0, 3, ">", 3).set), "لا حل", "3 > 3 is false");
 });
 
 test("the solution set really contains exactly the numbers that satisfy it", () => {
